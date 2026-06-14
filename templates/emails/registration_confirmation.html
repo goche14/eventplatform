@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Registration Confirmation</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f4f4; margin: 0; padding: 0; }
+    .container { max-width: 600px; margin: 40px auto; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+    .header { background: #4F46E5; padding: 32px; text-align: center; }
+    .header h1 { color: #fff; margin: 0; font-size: 24px; }
+    .body { padding: 32px; color: #333; }
+    .row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #e5e7eb; }
+    .label { font-weight: bold; color: #6B7280; }
+    .footer { background: #f9fafb; padding: 20px; text-align: center; font-size: 12px; color: #9CA3AF; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header"><h1>You're Registered! 🎉</h1></div>
+    <div class="body">
+      <h2>Hi {{ user.first_name|default:user.username }},</h2>
+      <p>Your registration for <strong>{{ event.title }}</strong> has been received.</p>
+      <div class="row"><span class="label">Event</span><span>{{ event.title }}</span></div>
+      <div class="row"><span class="label">Date</span><span>{{ event.start_date|date:"F j, Y, g:i a" }}</span></div>
+      <div class="row"><span class="label">Location</span><span>{% if event.location %}{{ event.location }}{% else %}Online{% endif %}</span></div>
+      <div class="row"><span class="label">Status</span><span>{{ registration.get_status_display }}</span></div>
+      <p style="margin-top:24px;color:#6B7280;">You will receive another email once the organizer confirms your spot.</p>
+    </div>
+    <div class="footer"><p>© Event Management Platform</p></div>
+  </div>
+</body>
+</html>
